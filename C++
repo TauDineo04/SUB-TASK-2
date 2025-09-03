@@ -1,0 +1,43 @@
+cpp
+#include <iostream>
+#include <string>
+#include <map>
+#include <cctype>
+using namespace std;
+
+// Morse code mapping
+map<char, string> morseCode = {
+    {'A', ".-"}, {'B', "-..."}, {'C', "-.-."}, {'D', "-.."}, {'E', "."},
+    {'F', "..-."}, {'G', "--."}, {'H', "...."}, {'I', ".."}, {'J', ".---"},
+    {'K', "-.-"}, {'L', ".-.."}, {'M', "--"}, {'N', "-."}, {'O', "---"},
+    {'P', ".--."}, {'Q', "--.-"}, {'R', ".-."}, {'S', "..."}, {'T', "-"},
+    {'U', "..-"}, {'V', "...-"}, {'W', ".--"}, {'X', "-..-"}, {'Y', "-.--"},
+    {'Z', "--.."}
+};
+
+string convertToMorse(string text) {
+    string morse = "";
+    for (char c : text) {
+        c = toupper(c); // Convert to uppercase
+        if (c == ' ') {
+            morse += " "; // Word separator
+        } else if (morseCode.find(c) != morseCode.end()) {
+            morse += morseCode[c] + " "; // Letter separator
+        }
+        // Ignore non-alphabetic characters
+    }
+    return morse;
+}
+
+int main() {
+    string input;
+    cout << "Enter a message in English (A-Z characters only): ";
+    getline(cin, input);
+    
+    string morse = convertToMorse(input);
+    cout << "Morse Code: " << morse << endl;
+    
+    return 0;
+}
+
+
